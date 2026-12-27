@@ -31,8 +31,23 @@
     "menus": [
       {
         "command": "main:dawn1095.winc-git-commit-generator.generate",
-        "where": ["repository"],
-        "title": "%menu.generate.title%"
+        "where": ["repository", "change", "project"],
+        "title": "%menu.generate.title%",
+        "icon": "winc:git-commit"
+      }
+    ],
+    "buttons": [
+      {
+        "command": "main:dawn1095.winc-git-commit-generator.generate",
+        "where": "sidebar",
+        "title": "%menu.generate.title%",
+        "icon": "winc:git-commit"
+      }
+    ],
+    "keybindings": [
+      {
+        "key": "cmd+shift+m",
+        "command": "main:dawn1095.winc-git-commit-generator.generate"
       }
     ],
     "settings": [
