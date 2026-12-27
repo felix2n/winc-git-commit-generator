@@ -1,0 +1,7 @@
+node_modules/
+artifacts/
+.winc-bin/*
+!.winc-bin/winc-git-commit-generator
+dist/
+*.zip
+.DS_Store

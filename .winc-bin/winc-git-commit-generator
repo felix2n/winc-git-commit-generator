@@ -1,0 +1,4 @@
+#!/bin/sh
+# 开发占位入口：Winc 以 main.command 启动本文件。
+# 发布构建（scripts/build.ts）会把对应平台的编译产物放到 .winc-bin/ 并替换本文件。
+exec bun run "/Volumes/GETEA-M9/Projects/winc-git-commit-generator/src/main.ts"

@@ -1,0 +1,164 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "code",
+  "id": "dawn1095.winc-git-commit-generator",
+  "name": "%plugin.name%",
+  "description": "%plugin.description%",
+  "version": "1.0.0",
+  "winc": ">=0.4.0",
+  "permissions": [
+    { "kind": "process", "command": "git" },
+    { "kind": "process", "command": "${plugin:dir}/.winc-bin/winc-git-commit-generator" },
+    { "kind": "process", "command": "${plugin:dir}/.winc-bin/winc-git-commit-generator.exe" }
+  ],
+  "main": {
+    "command": {
+      "macos": "${plugin:dir}/.winc-bin/winc-git-commit-generator",
+      "linux": "${plugin:dir}/.winc-bin/winc-git-commit-generator",
+      "windows": "${plugin:dir}/.winc-bin/winc-git-commit-generator.exe"
+    },
+    "platforms": ["macos", "linux", "windows"]
+  },
+  "contributes": {
+    "pages": [
+      {
+        "id": "result",
+        "title": "%page.result.title%",
+        "where": "tab"
+      }
+    ],
+    "menus": [
+      {
+        "command": "main:dawn1095.winc-git-commit-generator.generate",
+        "where": ["repository"],
+        "title": "%menu.generate.title%"
+      }
+    ],
+    "settings": [
+      {
+        "key": "apiBaseUrl",
+        "title": "%settings.apiBaseUrl.title%",
+        "description": "%settings.apiBaseUrl.description%",
+        "type": "string",
+        "default": ""
+      },
+      {
+        "key": "apiModel",
+        "title": "%settings.apiModel.title%",
+        "description": "%settings.apiModel.description%",
+        "type": "string",
+        "default": "deepseek/deepseek-flash"
+      },
+      {
+        "key": "apiKey",
+        "title": "%settings.apiKey.title%",
+        "description": "%settings.apiKey.description%",
+        "type": "secret"
+      },
+      {
+        "key": "apiMaxInputTokens",
+        "title": "%settings.apiMaxInputTokens.title%",
+        "description": "%settings.apiMaxInputTokens.description%",
+        "type": "number",
+        "default": 128000
+      },
+      {
+        "key": "style",
+        "title": "%settings.style.title%",
+        "description": "%settings.style.description%",
+        "type": "choice",
+        "default": "conventional",
+        "options": [
+          "conventional",
+          "angular",
+          "atom",
+          "eslint",
+          "jquery",
+          "ember",
+          "linux",
+          "symfony",
+          "rails",
+          "graphql",
+          "docker",
+          "karma",
+          "semantic",
+          "plain",
+          "bitbucket"
+        ],
+        "optionLabels": [
+          "%style.conventional%",
+          "%style.angular%",
+          "%style.atom%",
+          "%style.eslint%",
+          "%style.jquery%",
+          "%style.ember%",
+          "%style.linux%",
+          "%style.symfony%",
+          "%style.rails%",
+          "%style.graphql%",
+          "%style.docker%",
+          "%style.karma%",
+          "%style.semantic%",
+          "%style.plain%",
+          "%style.bitbucket%"
+        ]
+      },
+      {
+        "key": "language",
+        "title": "%settings.language.title%",
+        "description": "%settings.language.description%",
+        "type": "choice",
+        "default": "auto",
+        "options": ["auto", "en", "es", "fr", "de", "it", "pt", "ja", "zh"],
+        "optionLabels": [
+          "%language.auto%",
+          "%language.en%",
+          "%language.es%",
+          "%language.fr%",
+          "%language.de%",
+          "%language.it%",
+          "%language.pt%",
+          "%language.ja%",
+          "%language.zh%"
+        ]
+      },
+      {
+        "key": "useGitmojis",
+        "title": "%settings.useGitmojis.title%",
+        "description": "%settings.useGitmojis.description%",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "includeBody",
+        "title": "%settings.includeBody.title%",
+        "description": "%settings.includeBody.description%",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "bodyThreshold",
+        "title": "%settings.bodyThreshold.title%",
+        "description": "%settings.bodyThreshold.description%",
+        "type": "number",
+        "default": 5
+      },
+      {
+        "key": "excludeFiles",
+        "title": "%settings.excludeFiles.title%",
+        "description": "%settings.excludeFiles.description%",
+        "type": "string",
+        "multiline": true,
+        "default": "**/package-lock.json\n**/.env*"
+      },
+      {
+        "key": "recentCommitsCount",
+        "title": "%settings.recentCommitsCount.title%",
+        "description": "%settings.recentCommitsCount.description%",
+        "type": "number",
+        "default": 10
+      }
+    ]
+  }
+}
