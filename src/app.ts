@@ -82,6 +82,10 @@ export class App {
         break;
       case "winc/pageOpened":
         this.render();
+        // 入口统一为 page: 目标后，打开页面即生成；busy 时静默跳过（如重启后重发的 pageOpened）
+        if (!this.busy) {
+          void this.generate(null);
+        }
         break;
       case "winc/action":
         void this.onAction(params);
@@ -241,6 +245,16 @@ export class App {
       return;
     }
 
+    // 锁提前到入口：resolveRepository/readApiSettings 期间到达的再次触发不得并发
+    this.busy = true;
+    try {
+      await this.runGeneration(contextRepo, messages);
+    } finally {
+      this.busy = false;
+    }
+  }
+
+  private async runGeneration(contextRepo: RepoLocation | null, messages: Messages): Promise<void> {
     let repo: RepoLocation | null;
     try {
       repo = await this.resolveRepository(contextRepo);
@@ -261,7 +275,6 @@ export class App {
       return;
     }
 
-    this.busy = true;
     this.state = {
       ...this.state,
       phase: "generating",
@@ -321,8 +334,6 @@ export class App {
       logger.info(`generated message for ${repoLabel(repo)} (${diff.stats.filesChanged} files${diff.truncated ? ", truncated diff" : ""})`);
     } catch (error) {
       this.fail(this.describeFailure(error));
-    } finally {
-      this.busy = false;
     }
   }
 
