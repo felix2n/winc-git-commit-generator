@@ -2,7 +2,7 @@
   "$schema": "https://winc.si/schema/plugin.schema.json",
   "manifestVersion": 1,
   "type": "code",
-  "id": "dawn1095.winc-git-commit-generator",
+  "id": "felix2n.winc-git-commit-generator",
   "name": "%plugin.name%",
   "description": "%plugin.description%",
   "version": "1.0.0",
@@ -30,7 +30,7 @@
     ],
     "menus": [
       {
-        "command": "page:dawn1095.winc-git-commit-generator.result",
+        "command": "page:felix2n.winc-git-commit-generator.result",
         "where": ["repository", "change", "project"],
         "title": "%menu.generate.title%",
         "icon": "winc:git-commit"
@@ -38,7 +38,7 @@
     ],
     "buttons": [
       {
-        "command": "page:dawn1095.winc-git-commit-generator.result",
+        "command": "page:felix2n.winc-git-commit-generator.result",
         "where": "sidebar",
         "title": "%menu.generate.title%",
         "icon": "winc:git-commit"
@@ -47,7 +47,7 @@
     "keybindings": [
       {
         "key": "cmd+shift+m",
-        "command": "page:dawn1095.winc-git-commit-generator.result"
+        "command": "page:felix2n.winc-git-commit-generator.result"
       }
     ],
     "settings": [

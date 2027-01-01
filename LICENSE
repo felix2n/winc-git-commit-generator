@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2024-2026 dawn1095
+Copyright (c) 2024-2026 felix2n
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -22,5 +22,5 @@ SOFTWARE.
 
 Portions of the prompt construction, commit-message parsing and diff handling
 logic are derived from vscode-git-commit-generator
-(https://github.com/dawn1095/vscode-git-commit-generator), Copyright (c)
-2024-2026 dawn1095, licensed under the MIT License.
+(https://github.com/felix2n/vscode-git-commit-generator), Copyright (c)
+2024-2026 felix2n, licensed under the MIT License.

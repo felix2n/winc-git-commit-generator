@@ -16,7 +16,7 @@ console.log(`插件目录：${root}`);
 console.log("");
 console.log("在 Winc 中加载开发插件：");
 console.log("  1. 设置 → 插件 → 开发插件，登记上面的目录");
-console.log("  2. 开启 dawn1095.winc-git-commit-generator");
+console.log("  2. 开启 felix2n.winc-git-commit-generator");
 console.log("  3. 批准权限：git、${plugin:dir}/.winc-bin/winc-git-commit-generator");
 console.log("  4. 打开一个 Git 仓库，在 Git 视图的仓库菜单运行「生成提交信息」");
 console.log("");

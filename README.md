@@ -2,7 +2,7 @@
 
 Generate Git commit messages inside [Winc](https://winc.dev) (code) with an OpenAI-compatible endpoint.
 
-A code plugin for Winc, ported from [`dawn1095/vscode-git-commit-generator`](https://github.com/dawn1095/vscode-git-commit-generator) (VS Code extension). Same commit styles, Gitmoji support, message languages, prompt compression and `excludeFiles` filtering — running on Winc's plugin protocol instead of the VS Code API.
+A code plugin for Winc, ported from [`felix2n/vscode-git-commit-generator`](https://github.com/felix2n/vscode-git-commit-generator) (VS Code extension). Same commit styles, Gitmoji support, message languages, prompt compression and `excludeFiles` filtering — running on Winc's plugin protocol instead of the VS Code API.
 
 ## Features
 
@@ -24,7 +24,7 @@ A code plugin for Winc, ported from [`dawn1095/vscode-git-commit-generator`](htt
 Winc plugins cannot be installed from a registry yet; load this repository as a development plugin:
 
 1. Winc → **Settings → Plugins → Development plugins**, register this directory.
-2. Enable `dawn1095.winc-git-commit-generator`.
+2. Enable `felix2n.winc-git-commit-generator`.
 3. Approve the permissions: `git` and the plugin binary under `.winc-bin/`.
 4. Open a Git repository, then run **Generate Commit Message** from the Git view repository menu (or the status bar button).
 
@@ -75,4 +75,4 @@ Architecture overview: [`OVERVIEW.md`](OVERVIEW.md).
 
 ## License
 
-MIT — derived from `dawn1095/vscode-git-commit-generator` (MIT). See [LICENSE](LICENSE).
+MIT — derived from `felix2n/vscode-git-commit-generator` (MIT). See [LICENSE](LICENSE).
